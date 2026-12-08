@@ -81,3 +81,8 @@ Download `index.html` and open it in a browser, or use the live demo above.
 
 ### Page "أسئلة وزارية للدروس" (Ministry questions for lessons)
 A separate page in the app lets the student pick subject → unit → lesson and see the question cards for that lesson (same data as inside the lessons). Each card shows the question, options, figure, a "show solution" button that opens inside the card, and the exam year, session and question number.
+
+### Ministry exam bank (scientific stream) — status
+Questions are transcribed from the Ministry papers collected in the project's source PDF (kept outside the repo). Each card shows the exam year, session, date, question number and the source page. Solutions are shown only where a published solution exists, and each card says whether it is a published teacher's solution (not the official key) or Khotwa's own recomputation. Where the published solution disagrees with the question text or the figure, the card says so.
+
+Entered so far: Physics 2024 (session 1), 2025 (session 1) and 2026 (session 1). Other subjects and years are not entered yet.
