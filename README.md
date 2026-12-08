@@ -77,3 +77,7 @@ Download `index.html` and open it in a browser, or use the live demo above.
 
 - Data is saved in your browser on that device only. Clearing site data deletes it.
 - Arabic interface only. Tested by me on phone-sized and desktop screens in Chrome. Not tested on many devices.
+
+
+### Page "أسئلة وزارية للدروس" (Ministry questions for lessons)
+A separate page in the app lets the student pick subject → unit → lesson and see the question cards for that lesson (same data as inside the lessons). Each card shows the question, options, figure, a "show solution" button that opens inside the card, and the exam year, session and question number.
