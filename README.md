@@ -35,11 +35,15 @@ My subjects kept piling up and my marks were slipping, because I had no single p
 
 ## Curriculum content and sources
 
-The app contains **textbook indexes (lists of units, lessons and page numbers)**. It does **not** contain Ministry exam questions or their solutions, and it does not contain the textbooks themselves. Its "تصنيفي / وزاري شامل" task is a time slot reminding the student to practise past exam questions from their own material; it is not a built-in exam.
+The app contains **textbook indexes (lists of units, lessons and page numbers)**. It does **not** contain the text of Ministry exam questions or their solutions, and it does not contain the textbooks themselves. Its "تصنيفي / وزاري شامل" task is a time slot reminding the student to practise past exam questions from their own material; it is not a built-in exam.
 
 - Most subjects were entered earlier from the index pages of my textbooks.
 - **Arabic** was added in December 2026, after the first version, from the official Ministry of Education package "الرزمة التعليمية 2024 – اللغة العربية – المسار الأكاديمي": https://moe.edu.ps/m/4063. The title of unit 2 could not be read reliably from that source, so it is marked "check the book" in the app.
 - Not yet cross-checked against the Ministry's 2024 packages: the other subjects and the English unit list. Term split and deleted content are not confirmed.
+
+### Past Ministry questions (physics only so far)
+
+Added in December 2026, after the first version. Under each physics lesson's exercises task, the app shows a "past Ministry questions (2019–2025)" box with the **page range** of that lesson's questions and answers, and links to the source file. The source is a public compilation of Tawjihi scientific-stream physics questions sorted by chapter, shared in the Google Drive folder "تصنيف 2025 الفرع العلمي" (link in the app; the folder is not owned by me). I store only page ranges and links, not the question text. Year, session and question number are printed next to each question in the PDF. Page numbers are the printed ones and may differ by one page from a PDF viewer's counter. The PDF has "answers", not necessarily full worked solutions. Other subjects show "no questions added for this lesson yet". Mathematics was not available in the folder I was given.
 
 ## What I built myself, and what AI helped with
 
