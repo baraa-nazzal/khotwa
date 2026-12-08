@@ -85,4 +85,4 @@ A separate page in the app lets the student pick subject → unit → lesson and
 ### Ministry exam bank (scientific stream) — status
 Questions are transcribed from the Ministry papers collected in the project's source PDF (kept outside the repo). Each card shows the exam year, session, date, question number and the source page. Solutions are shown only where a published solution exists, and each card says whether it is a published teacher's solution (not the official key) or Khotwa's own recomputation. Where the published solution disagrees with the question text or the figure, the card says so.
 
-Entered so far: Physics 2023 (session 1), 2024 (session 1), 2025 (session 1) and 2026 (session 1). Other subjects and years are not entered yet.
+Entered so far: Physics 2022, 2023, 2024, 2025 and 2026 (session 1 each). Other subjects and years are not entered yet.
