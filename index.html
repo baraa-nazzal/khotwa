@@ -46,6 +46,29 @@ function seedEnglish(profile){
 const schoolTable=[['كيمياء','رياضيات','كيمياء','رياضيات','دين','أحياء','أحياء'],['رياضيات','كيمياء','رياضيات','رياضيات','دين','عربي','عربي'],['فيزياء','فيزياء','تكنولوجيا','تكنولوجيا','كيمياء','إنجليزي','إنجليزي'],['رياضيات','كيمياء','رياضة','دين','رياضيات','عربي','عربي'],['أحياء','أحياء','فيزياء','فيزياء','رياضيات','إنجليزي','إنجليزي']];
 function sourceRank(source){return ['الكتاب الوزاري','تمارين الدرس','أسئلة الفصل','أسئلة الوحدة','شرح الدرس','التصنيفي','مراجعة','الدوسية'].indexOf(source)}
 Object.values(db.profiles).forEach(seedEnglish);
+/* Added after the first submission (Dec 2026): Arabic index from the official Ministry package
+   "الرزمة التعليمية 2024 - اللغة العربية - المسار الأكاديمي" (https://moe.edu.ps/m/4063).
+   Unit 2 title is uncertain in the source text; check against the printed book. */
+const arabicUnits=[
+ ['الوحدة 1: اشتدي أزمة تنفرجي',[['نص الوحدة',3],['الممنوع من الصرف (1)',6],['البحر الوافر',9]]],
+ ['الوحدة 2: (عنوان الوحدة غير مؤكد — راجع الكتاب)',[['نص الوحدة',12],['رسالة إلى صديق قديم',17],['الممنوع من الصرف (2)',20]]],
+ ['الوحدة 3: القدس بوصلة ومجد',[['نص الوحدة',27],['أنا وليلى',31],['من المعاني النحوية لـ (الواو) و(الفاء)',35],['التعبير',37]]],
+ ['الوحدة 4: أمرني خليلي',[['نص الوحدة',38],['من المعاني النحوية لـ (ما) و(من)',42]]],
+ ['الوحدة 5: مرافعات أمام ضمير غائب',[['نص الوحدة',50],['وصية لاجئ',55],['من المعاني النحوية لـ (لا) و(اللام)',59]]],
+ ['الوحدة 6: البومة في غرفة بعيدة',[['نص الوحدة',63],['البحر البسيط',68],['التعبير',70]]]
+];
+function seedArabic(profile){
+ if(profile.arabicCatalogVersion===1)return;
+ arabicUnits.forEach(([unit,items],u)=>items.forEach(([name,page],n)=>{
+  ['فهم الدرس وأمثلته','تمارين ومراجعة'].forEach((stage,j)=>{
+   const bundle='arabic-'+u+'-'+n,id=bundle+'-'+j;
+   if(!profile.lessons.some(l=>l.id===id))profile.lessons.push({id,bundle,subject:'العربية',unit,name:name+' — '+stage,topic:name,source:j===1?'تمارين الدرس':'الكتاب الوزاري',total:j===1?30:45,done:0,backlog:false,pages:'ص '+page+' — الرزمة التعليمية 2024 (moe.edu.ps/m/4063)؛ المدة تقديرية'});
+  });
+ }));
+ profile.arabicCatalogVersion=1;
+}
+Object.values(db.profiles).forEach(seedArabic);
+const baseNewProfile2=newProfile;newProfile=function(){baseNewProfile2();seedArabic(p());save();render()};
 if(!p().physicsExamNov19Added){p().exams.push({id:'physics-2026-11-19',subject:'الفيزياء',date:'2026-11-19',scope:'امتحان شهرين: الزخم والتصادمات والحركة الدورانية حتى قبل الزخم الزاوي؛ الزخم الزاوي غير داخل.'});p().physicsExamNov19Added=true;}if(!p().physicsScopeConfirmedNov19){let e=p().exams.find(e=>e.id==='physics-2026-11-19');if(e)e.scope='امتحان شهرين: الزخم والتصادمات والحركة الدورانية حتى قبل الزخم الزاوي؛ الزخم الزاوي غير داخل.';p().physicsScopeConfirmedNov19=true;}save();
 
 function save(){localStorage.setItem('kh99v1',JSON.stringify(db))}function go(x){page=x;render()}const pages={today:'اليوم',lessons:'المنهاج والتراكمات',exams:'الامتحانات',progress:'متابعة التقدم',settings:'ملفي والإعدادات',faith:'أدعية وأذكار',timetable:'جدول المدرسة',catalog:'بناء المنهاج'};function opts(a){return a.map(x=>`<option>${esc(x)}</option>`).join('')}function minutes(t){let [h,m]=t.split(':').map(Number);return h*60+m}function clock(m){return `${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`}function daydiff(a,b){return Math.round((new Date(a+'T12:00:00')-new Date(b+'T12:00:00'))/86400000)}function remaining(l){return Math.max(0,l.total-(l.done||0))}function isHoliday(d){return p().holidays.includes(d)||!p().settings.days.includes(new Date(d+'T12:00:00').getDay())}function score(l,d){let ex=p().exams.filter(e=>e.subject===l.subject&&daydiff(e.date,d)>=0&&(!e.scope||[l.name,l.unit].some(v=>v&& (v.includes(e.scope)||e.scope.includes(v)))));let near=Math.min(999,...ex.map(e=>daydiff(e.date,d)));let prog=p().progress[l.subject]||{};return (near<=7?120-near*12:0)+(p().exams.some(e=>e.subject===l.subject&&daydiff(e.date,d)>=0&&daydiff(e.date,d)<=3)?40:0)+(l.backlog?25:0)+(prog.level==='ضعيف'?15:0)}
