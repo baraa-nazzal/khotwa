@@ -67,7 +67,26 @@ function seedArabic(profile){
  }));
  profile.arabicCatalogVersion=1;
 }
-Object.values(db.profiles).forEach(seedArabic);
+function seedArabicExamTopics(profile){
+ if(profile.arabicExamTopicsVersion===1)return;
+ const topics=[
+  ['كم حياة ستعيش','المطالعة'],
+  ['التواصل في العالم الافتراضي وآدابه','المطالعة'],
+  ['المدينة المحاصرة','الشعر'],
+  ['الإعلال','القواعد'],
+  ['الإبدال','القواعد'],
+  ['اسم الفعل','القواعد'],
+  ['الجمل التي لها محل من الإعراب','القواعد']
+ ];
+ for(const [index,[topic,unit]] of topics.entries()){
+  const id='arabic-exam-topic-'+index;
+  if(profile.lessons.some(lesson=>lesson.id===id||lesson.subject==='العربية'&&lesson.topic===topic))continue;
+  profile.lessons.push({id,bundle:id,subject:'العربية',unit,name:topic,topic,source:'تمارين الدرس',
+   total:30,done:0,backlog:false,pages:'كتاب اللغة العربية للتوجيهي'});
+ }
+ profile.arabicExamTopicsVersion=1;
+}
+Object.values(db.profiles).forEach(profile=>{seedArabic(profile);seedArabicExamTopics(profile)});
 /* Added after the first submission (Dec 2026): links from lessons to past Ministry exam questions.
    Source: "تصنيف أسئلة الثانوية العامة للفرع العلمي - فيزياء 2025 (نسخة معدلة)", a compilation of Ministry questions
    2019-2025 sorted by chapter, shared in Google Drive folder "تصنيف 2025 الفرع العلمي". Only page ranges and links are
@@ -250,6 +269,61 @@ MQ_ITEMS.push({"n": "السؤال الخامس (ب)", "m": "إجابة كتاب�
 MQ_SOL["math-2024-1-paper-1|السؤال الخامس (ب)"] = {"t": "k", "a": ["القاعدة 1 م × 1 م، والارتفاع 2 م."], "e": ["إذا كان ضلع القاعدة x والارتفاع h، فالميزانية تعطي x²+xh=3، ومنه V=3x−x³. تبلغ أقصاها عند x=1 في المجال الموجب المسموح، ثم h=2."]};
 MQ_ITEMS.push({"n": "السؤال السادس (ج)", "m": "إجابة كتابية", "t": "موضع جسم هو s(t)=t²(at+b)+7. الجسم يعكس اتجاهه عند t=6 وتسارعه وقتها 18 م/ث². أوجد a وb.", "L": ["تطبيقات هندسية وفيزيائية"], "x": "math-2024-1-paper-1"});
 MQ_SOL["math-2024-1-paper-1|السؤال السادس (ج)"] = {"t": "k", "a": ["a=1 وb=−9."], "e": ["عند الانعكاس v(6)=108a+12b=0، والتسارع aₛ(6)=36a+2b=18. بحل المعادلتين نحصل على القيمتين."]};
+// Selected multiple-choice items, adapted from the 2025 first-session papers.
+MQ_EXAMS["ar-2025-1"] = {"subject": "العربية", "title": "اللغة العربية — الفرع العلمي والفروع المشتركة", "year": "2025", "session": "الدورة الأولى", "date": "", "org": "وزارة التربية والتعليم الفلسطينية", "src": "https://tawjihiai.com/past-papers/ps-arabic/2025-first-d5d150"};
+MQ_ITEMS.push({"x": "ar-2025-1", "n": "السؤال الثاني (ب/1)", "m": "اختيار من متعدد", "t": "في الدرس، لماذا كاد دوستويفسكي ورفاقه يُعدَمون؟", "L": ["كم حياة ستعيش"], "o": ["اتُّهموا بمحاولة إسقاط النظام", "اتُّهموا بتحرير الأقنان", "رفضوا الخدمة العسكرية", "ألّفوا روايات سياسية"]});
+MQ_SOL["ar-2025-1|السؤال الثاني (ب/1)"] = {"t": "k", "a": ["اتُّهموا بمحاولة إسقاط النظام"], "e": ["يتناول الدرس الحكم عليه بسبب تهمة سياسية مرتبطة بالإطاحة بالنظام."]};
+MQ_ITEMS.push({"x": "ar-2025-1", "n": "السؤال الثاني (ب/2)", "m": "اختيار من متعدد", "t": "أيّ خُلُق تدلّ عليه وصية النبي ﷺ لأبي ذرّ بألّا يطلب شيئًا من الناس؟", "L": ["أمرني خليلي"], "o": ["التواضع", "التعفّف", "السخاء", "الإحسان"]});
+MQ_SOL["ar-2025-1|السؤال الثاني (ب/2)"] = {"t": "k", "a": ["التعفّف"], "e": ["الاستغناء عن سؤال الناس من مظاهر التعفف."]};
+MQ_ITEMS.push({"x": "ar-2025-1", "n": "السؤال الثاني (ب/3)", "m": "اختيار من متعدد", "t": "أيّ دلالة تُنسب إلى البومة في الموروث الشعبي كما يعرضها الدرس؟", "L": ["البومة في غرفة بعيدة"], "o": ["المقاومة والثبات", "الحياة والتعاون", "النحس والدمار", "النفور والتهكّم"]});
+MQ_SOL["ar-2025-1|السؤال الثاني (ب/3)"] = {"t": "k", "a": ["النحس والدمار"], "e": ["تُربط البومة في المأثور الشعبي بالشؤم والخراب."]};
+MQ_ITEMS.push({"x": "ar-2025-1", "n": "السؤال الثاني (ب/4)", "m": "اختيار من متعدد", "t": "في المسرحية، إلى أيّ قرار أراد الوالي ومن معه دفع عائشة؟", "L": ["غروب الأندلس"], "o": ["مواصلة القتال", "المصالحة والتسليم", "إعداد الجيش للمعركة", "محاسبة الخونة"]});
+MQ_SOL["ar-2025-1|السؤال الثاني (ب/4)"] = {"t": "k", "a": ["المصالحة والتسليم"], "e": ["يحاول الوالي وأعوانه إقناعها بالصلح والاستسلام."]};
+MQ_ITEMS.push({"x": "ar-2025-1", "n": "السؤال الثاني (ب/5)", "m": "اختيار من متعدد", "t": "أيّ سلوك يعرضه درس التواصل الرقمي بوصفه ظاهرة سلبية؟", "L": ["التواصل في العالم الافتراضي وآدابه"], "o": ["التطفّل على الحياة الخاصة", "الكتابة بالعربية", "الإعلان عن السلع", "مشاركة الآراء"]});
+MQ_SOL["ar-2025-1|السؤال الثاني (ب/5)"] = {"t": "k", "a": ["التطفّل على الحياة الخاصة"], "e": ["التعدّي على خصوصيّة الآخرين يخالف آداب التواصل."]};
+MQ_ITEMS.push({"x": "ar-2025-1", "n": "السؤال الثالث (ج/1)", "m": "اختيار من متعدد", "t": "عندما يصف عبد اللطيف عقل أزقّة البلاد بأن عقودها مقوّسة، ما معنى العقود؟", "L": ["رسالة إلى صديق قديم"], "o": ["الحُلِيّ", "الأقفاص الحجرية", "العهود الزمنية", "السقوف المعقودة على هيئة أقواس"]});
+MQ_SOL["ar-2025-1|السؤال الثالث (ج/1)"] = {"t": "k", "a": ["السقوف المعقودة على هيئة أقواس"], "e": ["يشير السياق إلى عنصر معماري في الأزقّة."]};
+MQ_ITEMS.push({"x": "ar-2025-1", "n": "السؤال الثالث (ج/2)", "m": "اختيار من متعدد", "t": "أيّ معنى في قصيدة «المدينة المحاصرة» يمثّل تحريضًا على الثورة؟", "L": ["المدينة المحاصرة"], "o": ["وصف أثر سياط المحتل", "التساؤل عن فتح طرق العودة", "وصف المشهد عند الخرائب", "دعوة الشعب الأسير إلى الغضب"]});
+MQ_SOL["ar-2025-1|السؤال الثالث (ج/2)"] = {"t": "k", "a": ["دعوة الشعب الأسير إلى الغضب"], "e": ["يتحوّل الشاعر من التصوير إلى التحريض عندما يخاطب الشعب بصيغة الأمر."]};
+MQ_ITEMS.push({"x": "ar-2025-1", "n": "السؤال الثالث (ج/3)", "m": "اختيار من متعدد", "t": "أيّ عبارة تلخّص علاقة الشاعر بمحبوبته في القصيدة؟", "L": ["أنا وليلى"], "o": ["ظلّت متمسّكة به", "أصرّت على أن ترتبط به", "يلومها على تخلّيها عنه", "تخلّى هو عن حبّها"]});
+MQ_SOL["ar-2025-1|السؤال الثالث (ج/3)"] = {"t": "k", "a": ["يلومها على تخلّيها عنه"], "e": ["عتاب ليلى على تخلّيها محور القصيدة."]};
+MQ_ITEMS.push({"x": "ar-2025-1", "n": "السؤال الرابع (ج/1)", "m": "اختيار من متعدد", "t": "في صدر بيت عمرو بن كلثوم عن بلوغ الرضيع الفطام، أيّ كلمة زائدة في تركيب «إذا ما بلغ»؟", "L": ["من المعاني النحوية لـ (ما) و(من)"], "o": ["إذا", "ما", "لنا", "له"]});
+MQ_SOL["ar-2025-1|السؤال الرابع (ج/1)"] = {"t": "k", "a": ["ما"], "e": ["جاءت «ما» زائدة بعد «إذا»."]};
+MQ_ITEMS.push({"x": "ar-2025-1", "n": "السؤال الرابع (ج/2)", "m": "اختيار من متعدد", "t": "أيّ زوج من التفعيلات يؤلّف أصل وزن البسيط؟", "L": ["البحر البسيط"], "o": ["مفاعلتن وفعولن", "مستفعلن ومتفعِلن", "مستفعلن وفاعلاتن", "مستفعلن وفاعلن"]});
+MQ_SOL["ar-2025-1|السؤال الرابع (ج/2)"] = {"t": "k", "a": ["مستفعلن وفاعلن"], "e": ["الأصل هو مستفعلن فاعلن مستفعلن فاعلن في كل شطر."]};
+MQ_ITEMS.push({"x": "ar-2025-1", "n": "السؤال الخامس (ب/1)", "m": "اختيار من متعدد", "t": "في قوله تعالى «فلا تخضعن بالقول فيطمعَ»، ما وظيفة لا ثم الفاء؟", "L": ["من المعاني النحوية لـ (لا) و(اللام)", "من المعاني النحوية لـ (الواو) و(الفاء)"], "o": ["نفي ثم عطف", "نهي ثم عطف", "نهي ثم سببية", "نفي ثم سببية"]});
+MQ_SOL["ar-2025-1|السؤال الخامس (ب/1)"] = {"t": "k", "a": ["نهي ثم سببية"], "e": ["لا للنهي، والفاء سببية بعد النهي."]};
+MQ_ITEMS.push({"x": "ar-2025-1", "n": "السؤال الخامس (ب/2)", "m": "اختيار من متعدد", "t": "أيّ اسم فعل يؤدي معنى «بَعُدَ» في عبارة بُعد نيل المطالب بالتمنّي؟", "L": ["اسم الفعل"], "o": ["شتّان", "هيهات", "وَيْ", "صه"]});
+MQ_SOL["ar-2025-1|السؤال الخامس (ب/2)"] = {"t": "k", "a": ["هيهات"], "e": ["هيهات اسم فعل ماضٍ بمعنى بَعُدَ."]};
+MQ_ITEMS.push({"x": "ar-2025-1", "n": "السؤال الخامس (ب/3)", "m": "اختيار من متعدد", "t": "أيّ كلمة اجتمع فيها تغييران صرفيّان، أحدهما إبدال والآخر إعلال؟", "L": ["الإبدال", "الإعلال"], "o": ["ازدهاء", "اتّهام", "استيفاء", "اتّباع"]});
+MQ_SOL["ar-2025-1|السؤال الخامس (ب/3)"] = {"t": "k", "a": ["ازدهاء"], "e": ["أُبدلت تاء الافتعال دالًا وأُعلّ آخر المصدر."]};
+MQ_ITEMS.push({"x": "ar-2025-1", "n": "السؤال الخامس (ب/5)", "m": "اختيار من متعدد", "t": "في قوله تعالى «قالوا إنّا لضالون»، ما المحلّ الإعرابي لجملة «إنّا لضالون»؟", "L": ["الجمل التي لها محل من الإعراب"], "o": ["رفع خبر", "نصب حال", "نصب مفعول به", "جزم جواب شرط"]});
+MQ_SOL["ar-2025-1|السؤال الخامس (ب/5)"] = {"t": "k", "a": ["نصب مفعول به"], "e": ["الجملة مقول القول، فهي في محل نصب مفعول به."]};
+MQ_EXAMS["en-2025-1"] = {"subject": "الإنجليزية", "title": "اللغة الإنجليزية — الفرع العلمي والفروع المشتركة", "year": "2025", "session": "الدورة الأولى", "date": "", "org": "وزارة التربية والتعليم الفلسطينية", "src": "https://tawjihiai.com/past-papers/ps-english/2025-first-1d3838"};
+MQ_ITEMS.push({"x": "en-2025-1", "n": "Question 3(E/1)", "m": "اختيار من متعدد", "t": "Please send your confirmation of the agreement ___ before we proceed.", "L": ["In business"], "o": ["in writing", "in debt"]});
+MQ_SOL["en-2025-1|Question 3(E/1)"] = {"t": "k", "a": ["in writing"], "e": ["In writing means in written form."]};
+MQ_ITEMS.push({"x": "en-2025-1", "n": "Question 3(E/2)", "m": "اختيار من متعدد", "t": "The book is ___ this week and costs 15% less than usual.", "L": ["In business"], "o": ["on receipt", "on sale"]});
+MQ_SOL["en-2025-1|Question 3(E/2)"] = {"t": "k", "a": ["on sale"], "e": ["On sale describes an item offered at a reduced price here."]};
+MQ_ITEMS.push({"x": "en-2025-1", "n": "Question 3(E/3)", "m": "اختيار من متعدد", "t": "My brother got to the airport two hours before ___.", "L": ["In business"], "o": ["take off", "takeoff"]});
+MQ_SOL["en-2025-1|Question 3(E/3)"] = {"t": "k", "a": ["takeoff"], "e": ["Takeoff is a noun. Take off is a verb."]};
+MQ_ITEMS.push({"x": "en-2025-1", "n": "Question 3(E/4)", "m": "اختيار من متعدد", "t": "The company needs a ___ plan to attract more customers to its product.", "L": ["In business"], "o": ["marketing", "financial market"]});
+MQ_SOL["en-2025-1|Question 3(E/4)"] = {"t": "k", "a": ["marketing"], "e": ["A marketing plan is a strategy for promoting and selling a product."]};
+MQ_ITEMS.push({"x": "en-2025-1", "n": "Question 3(E/5)", "m": "اختيار من متعدد", "t": "They accused me ___ cheating, even though I had prepared for the test.", "L": ["Different places, different ways"], "o": ["of", "from"]});
+MQ_SOL["en-2025-1|Question 3(E/5)"] = {"t": "k", "a": ["of"], "e": ["Use accuse someone of doing something."]};
+MQ_ITEMS.push({"x": "en-2025-1", "n": "Question 3(E/6)", "m": "اختيار من متعدد", "t": "The project tells young people about ___ in healthcare so they know which jobs are available.", "L": ["The world of work"], "o": ["job opportunities", "job applications"]});
+MQ_SOL["en-2025-1|Question 3(E/6)"] = {"t": "k", "a": ["job opportunities"], "e": ["Job opportunities are chances to find work. Applications are requests to be considered."]};
+MQ_ITEMS.push({"x": "en-2025-1", "n": "Question 4(B/1)", "m": "اختيار من متعدد", "t": "Look at that red sky. It is ___ a spectacular sunset.", "L": ["The shrinking world"], "o": ["going to be", "being"]});
+MQ_SOL["en-2025-1|Question 4(B/1)"] = {"t": "k", "a": ["going to be"], "e": ["Going to expresses a prediction based on present evidence."]};
+MQ_ITEMS.push({"x": "en-2025-1", "n": "Question 4(B/2)", "m": "اختيار من متعدد", "t": "I am not sure whether the new policy ___ help, but it is possible.", "L": ["The shrinking world"], "o": ["could", "will"]});
+MQ_SOL["en-2025-1|Question 4(B/2)"] = {"t": "k", "a": ["could"], "e": ["Could expresses possibility without certainty."]};
+MQ_ITEMS.push({"x": "en-2025-1", "n": "Question 4(B/3)", "m": "اختيار من متعدد", "t": "I remember ___ him not to do it, but he ignored my warning.", "L": ["Under pressure"], "o": ["to tell", "telling"]});
+MQ_SOL["en-2025-1|Question 4(B/3)"] = {"t": "k", "a": ["telling"], "e": ["Remember doing refers to recalling a past action."]};
+MQ_ITEMS.push({"x": "en-2025-1", "n": "Question 4(B/4)", "m": "اختيار من متعدد", "t": "The client made a promise ___ late for the meeting.", "L": ["Under pressure"], "o": ["not to be", "to not be"]});
+MQ_SOL["en-2025-1|Question 4(B/4)"] = {"t": "k", "a": ["not to be"], "e": ["The textbook pattern is promise not to do something."]};
+MQ_ITEMS.push({"x": "en-2025-1", "n": "Question 4(B/5)", "m": "اختيار من متعدد", "t": "You have travelled all day. You ___ be exhausted.", "L": ["Different places, different ways"], "o": ["must", "should"]});
+MQ_SOL["en-2025-1|Question 4(B/5)"] = {"t": "k", "a": ["must"], "e": ["Must expresses a strong deduction based on the evidence."]};
+MQ_ITEMS.push({"x": "en-2025-1", "n": "Question 5(A/1)", "m": "اختيار من متعدد", "t": "That dress really suits you. You ___ wonderful.", "L": ["A new start"], "o": ["look", "are looking"]});
+MQ_SOL["en-2025-1|Question 5(A/1)"] = {"t": "k", "a": ["look"], "e": ["Look describes an appearance here, so the simple present is the expected form."]};
 function mqSolHtml(q){const k=MQ_SOL[q.x+'|'+q.n];if(!k)return '<p class="mqnosol">الحل غير متوفر بعد.</p>';const lab=k.t==='o'?'الإجابة (نموذج الوزارة)':k.t==='k'?'الإجابة (حل محسوب من خطوة)':'الإجابة (حل منشور)';const L=a=>'<ul class="mqo" style="list-style:none;padding:0">'+a.map(x=>'<li dir="auto">'+mqMath(esc(x))+'</li>').join('')+'</ul>';return '<details class="mqa"><summary>إظهار الحل</summary><div class="mqab">'+(k.partial?'<p class="mqwarn">حل جزئي: '+esc(k.partial)+'</p>':'')+'<b>'+lab+':</b>'+L(k.a||[])+(k.e&&k.e.length?'<b>شرح خطوة:</b>'+L(k.e):'')+(k.note?'<small class="muted">'+esc(k.note)+'</small>':'')+'</div></details>'}
 const MQ_COL={'الرياضيات':'#3f6fa3','الفيزياء':'#23808f','الكيمياء':'#85579c','الأحياء':'#3d8a56','العربية':'#b06a35','الإنجليزية':'#a54a5f','التربية الإسلامية':'#78862e','التكنولوجيا':'#58697a'};
 let mqSel={s:null,u:null,t:null};
@@ -270,7 +344,13 @@ function mqLessonTopic(lesson){
  if(lesson.subject==='الإنجليزية'&&lesson.source==='التصنيفي'){
   return lesson.topic||englishUnits.find(topic=>lesson.name.startsWith(topic+' — '));
  }
- if(lesson.source==='تمارين الدرس')return lesson.topic||lesson.name;
+ if(lesson.source==='تمارين الدرس'){
+  if(lesson.subject==='العربية'&&lesson.topic==='نص الوحدة'){
+   if(lesson.unit.startsWith('الوحدة 2:'))return 'غروب الأندلس';
+   return lesson.unit.split(': ')[1]||lesson.topic;
+  }
+  return lesson.topic||lesson.name;
+ }
 }
 function mqTree(){
  const T=Object.create(null);
@@ -403,6 +483,8 @@ const catalogData={
 // Unclear photo titles must be reviewed rather than treated as final.
 catalogData['التربية الإسلامية'][0][2]=['منهج التعامل مع القرآن الكريم والسنة النبوية','قصة آدم عليه السلام','منهج القرآن الكريم في التربية','التسامي لشرع الله تعالى','الاعتصام بالله تعالى','قصة موسى عليه السلام مع العبد الصالح','سنن الله تعالى في المجتمعات','سورة إبراهيم (1–12)','سورة إبراهيم (13–34)','سورة إبراهيم (35–52)'];
 function upgradeProfile(q){
+ seedArabic(q);
+ seedArabicExamTopics(q);
  q.commitments=q.commitments||[];q.results=q.results||[];q.positions=q.positions||{};q.reminders=q.reminders||[{id:'supp3',name:'موعد المكمّل حسب تعليمات استخدامه',time:'15:00',enabled:true},{id:'supp7',name:'موعد المكمّل الثاني بعد جلسة الدراسة',time:'19:00',enabled:true}];
  q.settings.focusMinutes=q.settings.focusMinutes||60;q.settings.breakMinutes=q.settings.breakMinutes||10;q.settings.stickers=q.settings.stickers!==false;
  if(q.catalogV3)return;
