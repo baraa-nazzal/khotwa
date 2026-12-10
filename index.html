@@ -237,6 +237,11 @@ function mqTree(){
 function mqCount(sub,topic){return MQ_ITEMS.filter(q=>MQ_EXAMS[q.x].subject===sub&&q.L.includes(topic)).length}
 function mqPick(k,v){mqSel[k]=v;if(k==='s'){mqSel.u=null;mqSel.t=null}if(k==='u')mqSel.t=null;render();const e=document.getElementById('mqres');if(e&&k==='t')e.scrollIntoView({behavior:'smooth',block:'start'})}
 const ministryPapers = {
+ "الفيزياء": [[2025,"ورقة الامتحان","https://tawjihiai.com/past-papers/ps-physics/2025-first-69f852"],[2024,"ورقة الامتحان","https://tawjihiai.com/past-papers/ps-physics/2024-first-03aad2"]],
+ "الكيمياء": [[2026,"ورقة الامتحان","https://tawjihiai.com/past-papers/ps-chemistry/2026-first-d04a3c"],[2025,"ورقة الامتحان","https://tawjihiai.com/past-papers/ps-chemistry/2025-first-2196d9"],[2024,"ورقة الامتحان","https://tawjihiai.com/past-papers/ps-chemistry/2024-first-03651d"]],
+ "الإنجليزية": [[2025,"ورقة الامتحان","https://tawjihiai.com/past-papers/ps-english/2025-first-1d3838"],[2024,"ورقة الامتحان","https://tawjihiai.com/past-papers/ps-english/2024-first-35c318"]],
+ "العربية": [[2026,"ورقة الامتحان","https://tawjihiai.com/past-papers/ps-arabic/2026-first-1f8e50"],[2025,"ورقة الامتحان","https://tawjihiai.com/past-papers/ps-arabic/2025-first-d5d150"]],
+ "التكنولوجيا": [[2026,"ورقة الامتحان","https://tawjihiai.com/past-papers/ps-technology/2026-first-0d30a6"]],
  'الرياضيات': [
   [2026, 'الورقة الأولى', 'https://www.wepal.net/lms.resourceItemShow.115115'],
   [2026, 'الورقة الثانية', 'https://www.wepal.net/lms.resourceItemShow.115117'],
@@ -254,6 +259,25 @@ const ministryPapers = {
   [2023, 'ورقة الامتحان', 'https://tawjihiai.com/past-papers/ps-biology/2023-first-1e72cf']
  ]
 };
+
+const ministryArchives = {
+ 'الرياضيات': 'ps-math-sci', 'الفيزياء': 'ps-physics', 'الكيمياء': 'ps-chemistry',
+ 'الأحياء': 'ps-biology', 'العربية': 'ps-arabic', 'الإنجليزية': 'ps-english',
+ 'التربية الإسلامية': 'ps-islamic', 'التكنولوجيا': 'ps-technology'
+};
+
+function mqPaperArchive() {
+ const items = subjects.map(subject => {
+  const papers = (ministryPapers[subject] || []).filter(([year]) => year >= 2024);
+  const links = papers.map(([year, title, url]) =>
+   '<li><a href="' + esc(url) + '" target="_blank" rel="noopener">' + year + ' · ' + esc(title) + '</a></li>'
+  );
+  const archive = 'https://tawjihiai.com/past-papers/' + ministryArchives[subject];
+  links.push('<li><a href="' + archive + '" target="_blank" rel="noopener">أرشيف المادة</a></li>');
+  return '<details><summary>' + esc(subject) + '</summary><ul>' + links.join('') + '</ul></details>';
+ });
+ return '<section class="mqres"><h3>روابط أوراق التوجيهي العلمي · 2024–2026</h3>' + items.join('') + '</section>';
+}
 
 function mqPaperLinks(subject) {
  const papers = ministryPapers[subject];
@@ -281,7 +305,7 @@ function mqPage(){
  h+='<div class="mqlab">٣ · الدرس</div><div class="mqchips">'+tops.map((x,i)=>{const n=mqCount(mqSel.s,x);return '<button type="button" class="mqchip'+(x===mqSel.t?' on':'')+'" aria-pressed="'+(x===mqSel.t)+'" onclick="mqPick(\'t\',tops_'+i+')">'+esc(x)+(n?' <i>'+n+'</i>':'')+'</button>'}).join('')+'</div></section>';
  window.mqUnits=units;window.mqTops=tops;
  h=h.replace(/units_(\d+)/g,'mqUnits[$1]').replace(/tops_(\d+)/g,'mqTops[$1]');
- h+=mqPaperLinks(mqSel.s);
+ h+=mqPaperArchive()+mqPaperLinks(mqSel.s);
  const l=U[mqSel.t];
  h+='<section class="mqres" id="mqres" style="--c:'+col+'"><div class="mqcrumb">'+esc(mqSel.s)+' ‹ '+esc(mqSel.u)+' ‹ <b>'+esc(mqSel.t)+'</b></div>'+mqCards(mqSel.t,mqSel.s)+(mqSel.s==='الفيزياء'?'':mqBlock2(l))+(mqSel.s==='الفيزياء'?mqBlock2(l):'')+'</section>';
  return h;
