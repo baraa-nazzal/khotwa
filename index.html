@@ -266,9 +266,21 @@ function mqCards(topic,subject){
  });
  return h;
 }
-function mqItemsHtml(topic,subject){return '<section class="mqs"><h4>أسئلة وزارية على هذا الدرس</h4>'+mqCards(topic,subject)+'</section>'}
+function mqLessonTopic(lesson){
+ if(lesson.subject==='الإنجليزية'&&lesson.source==='التصنيفي'){
+  return lesson.topic||englishUnits.find(topic=>lesson.name.startsWith(topic+' — '));
+ }
+ if(lesson.source==='تمارين الدرس')return lesson.topic||lesson.name;
+}
 function mqTree(){
- const T={};p().lessons.filter(l=>l.source==='تمارين الدرس'&&l.topic).forEach(l=>{const S=T[l.subject]=T[l.subject]||{};const U=S[l.unit||'—']=S[l.unit||'—']||{};if(!U[l.topic])U[l.topic]=l});
+ const T=Object.create(null);
+ for(const lesson of p().lessons){
+  const topic=mqLessonTopic(lesson);
+  if(!topic)continue;
+  const units=T[lesson.subject]??=Object.create(null);
+  const topics=units[lesson.unit||'—']??=Object.create(null);
+  topics[topic]??=lesson;
+ }
  return T;
 }
 function mqCount(sub,topic){return MQ_ITEMS.filter(q=>MQ_EXAMS[q.x].subject===sub&&q.L.includes(topic)).length}
@@ -305,25 +317,14 @@ const ministryArchives = {
 
 function mqPaperArchive() {
  const items = subjects.map(subject => {
-  const papers = (ministryPapers[subject] || []).filter(([year]) => year >= 2024);
-  const links = papers.map(([year, title, url]) =>
+  const links = (ministryPapers[subject] || []).map(([year, title, url]) =>
    '<li><a href="' + esc(url) + '" target="_blank" rel="noopener">' + year + ' · ' + esc(title) + '</a></li>'
   );
   const archive = 'https://tawjihiai.com/past-papers/' + ministryArchives[subject];
   links.push('<li><a href="' + archive + '" target="_blank" rel="noopener">أرشيف المادة</a></li>');
   return '<details><summary>' + esc(subject) + '</summary><ul>' + links.join('') + '</ul></details>';
  });
- return '<section class="mqres"><h3>روابط أوراق التوجيهي العلمي · 2024–2026</h3>' + items.join('') + '</section>';
-}
-
-function mqPaperLinks(subject) {
- const papers = ministryPapers[subject];
- if (!papers) return '';
- const items = papers.map(([year, title, url]) =>
-  '<li><a href="' + esc(url) + '" target="_blank" rel="noopener">' + year + ' · ' + esc(title) + '</a></li>'
- );
- return '<section class="mqres"><h3>أوراق الدورة الأولى · ' + esc(subject) +
-  ' · الفرع العلمي</h3><ul>' + items.join('') + '</ul></section>';
+ return '<section><details><summary>أرشيف أوراق الامتحانات الكاملة</summary>' + items.join('') + '</details></section>';
 }
 
 function mqPage(){
@@ -342,15 +343,16 @@ function mqPage(){
  h+='<div class="mqlab">٣ · الدرس</div><div class="mqchips">'+tops.map((x,i)=>{const n=mqCount(mqSel.s,x);return '<button type="button" class="mqchip'+(x===mqSel.t?' on':'')+'" aria-pressed="'+(x===mqSel.t)+'" onclick="mqPick(\'t\',tops_'+i+')">'+esc(x)+(n?' <i>'+n+'</i>':'')+'</button>'}).join('')+'</div></section>';
  window.mqUnits=units;window.mqTops=tops;
  h=h.replace(/units_(\d+)/g,'mqUnits[$1]').replace(/tops_(\d+)/g,'mqTops[$1]');
- h+=mqPaperArchive()+mqPaperLinks(mqSel.s);
  const l=U[mqSel.t];
- h+='<section class="mqres" id="mqres" style="--c:'+col+'"><div class="mqcrumb">'+esc(mqSel.s)+' ‹ '+esc(mqSel.u)+' ‹ <b>'+esc(mqSel.t)+'</b></div>'+mqCards(mqSel.t,mqSel.s)+(mqSel.s==='الفيزياء'?'':mqBlock2(l))+(mqSel.s==='الفيزياء'?mqBlock2(l):'')+'</section>';
- return h;
+ h+='<section class="mqres" id="mqres" style="--c:'+col+'"><div class="mqcrumb">'+esc(mqSel.s)+' ‹ '+esc(mqSel.u)+' ‹ <b>'+esc(mqSel.t)+'</b></div>'+mqCards(mqSel.t,mqSel.s)+mqBlock2(l)+'</section>';
+ return h+mqPaperArchive();
 }
 function mqBlock(l){
- if(l.source!=='تمارين الدرس')return '';
- const items=MQ_ITEMS.some(q=>MQ_EXAMS[q.x].subject===l.subject)?mqItemsHtml(l.topic,l.subject):'<section class="mqs"><h4>أسئلة وزارية على هذا الدرس</h4><p class="muted">لم تُضف أسئلة وزارية لهذا الدرس بعد.</p></section>';
- return items+mqBlock2(l);
+ const topic=mqLessonTopic(l);
+ if(!topic)return '';
+ const count=mqCount(l.subject,topic);
+ return '<details class="mqs"><summary>أسئلة وزارية على هذا الدرس ('+count+')</summary>'+
+  mqCards(topic,l.subject)+mqBlock2(l)+'</details>';
 }
 function mqBlock2(l){
  const S0=ministryQ[l.subject],m=S0&&S0.topics[l.topic],S=m?Object.assign({},S0,m.file?{file:m.file,name:m.name,folder:m.folder,ans:m.noAns?null:S0.ans}:{}):null;
