@@ -49,6 +49,12 @@ Choose a subject, unit and lesson. Each card identifies the exam and item it ref
 
 I count each exam ID and question number once, even when a card appears under several lessons. Ten physics cards have no linked solution. Coverage varies by paper and lesson. Some curriculum tasks also link to external practice PDFs. Those links are excluded from the totals.
 
+## Mistake notebook and offline use | دفتر أخطائي
+
+After solving a question under "Practice by lesson", press "solved right" or "got it wrong". Wrong questions return in the **دفتر أخطائي** tab after 1, 2, 4, 7 and 14 days. The student rates the answer, because most questions are written and the app does not grade them. The tab also lists the five lessons with the most recorded mistakes. This is a review schedule, not a prediction of marks.
+
+After one visit with internet, the browser caches the page and the question images, so the app opens and the notebook works offline. Prayer times and external PDF links still need internet. On iPhone use Share, then Add to Home Screen. Status and limits are in `PROJECT_STATUS.md`.
+
 ## Curriculum and offline use
 
 The planner uses textbook indexes.
