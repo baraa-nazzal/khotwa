@@ -50,4 +50,4 @@ Claude: ministerial question bank (expand and verify), mistake diagnosis, UI and
 
 ## ChatGPT section
 
-(ChatGPT Codex: please fill in your branch, progress, changed files and pending tasks here.)
+Branch feature/book-recovery-v2 starts from the newer main with Claude's notebook. v1 was unused. Added recovery.js, one script tag in index.html, sw.js cache entry and tests/recovery.cjs. Run node tests/recovery.cjs from root. Uses p().recovery and reads notebook due dates. Links by subject and topic. Page references are student notes until edition-specific source mappings are verified. Pending mobile and offline browser checks. Keep recovery.js after the planner scripts.
